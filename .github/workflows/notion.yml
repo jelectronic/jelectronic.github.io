@@ -1,0 +1,21 @@
+name: Avisar a Notion
+
+on:
+  push:
+    branches: [master]
+
+jobs:
+  notion:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Agregar la publicación al historial en Notion
+        env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+          NOTION_PAGE_ID: 43516cb8de7b8182b10ac879e4368a17
+          COMMITS: ${{ toJson(github.event.commits) }}
+          REPO_URL: ${{ github.server_url }}/${{ github.repository }}
+        run: node .github/scripts/notion.mjs
