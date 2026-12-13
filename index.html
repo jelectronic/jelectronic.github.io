@@ -1,162 +1,256 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="es">
 <head>
-<meta http-equiv="Content-Type" content="text/html;" />
-<meta charset="UTF-8">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jaison Mora</title>
-<link type="text/css" rel="stylesheet" href="css/blue.css" />
-<link type="text/css" rel="stylesheet" href="css/print.css" media="print"/>
-<!--[if IE 7]> 
-<link href="css/ie7.css" rel="stylesheet" type="text/css" />
-<![endif]-->
-<!--[if IE 6]>
-<link href="css/ie6.css" rel="stylesheet" type="text/css" />
-<![endif]-->
-<script type="text/javascript" src="js/jquery-1.4.2.min.js"></script>
-<script type="text/javascript" src="js/jquery.tipsy.js"></script>
-<script type="text/javascript" src="js/cufon.yui.js"></script>
-<script type="text/javascript" src="js/scrollTo.js"></script>
-<script type="text/javascript" src="js/myriad.js"></script>
-<script type="text/javascript" src="js/jquery.colorbox.js"></script>
-<script type="text/javascript" src="js/custom.js"></script>
-<script type="text/javascript">
-		Cufon.replace('h1,h2');
-</script>
+<meta name="description" content="Jaison Mora, ingeniero electrónico y fundador de Kayros. Proyectos inmobiliarios, construcción y tecnología en la Costa Caribe.">
+<meta name="theme-color" content="#120054">
+<link rel="icon" href="img/kayros-simbolo.png">
+<link rel="preload" href="fonts/Qanelas-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/Qanelas-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Qanelas;src:url(fonts/Qanelas-Light.woff2) format("woff2");font-weight:300;font-display:swap}
+@font-face{font-family:Qanelas;src:url(fonts/Qanelas-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Qanelas;src:url(fonts/Qanelas-SemiBold.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:Qanelas;src:url(fonts/Qanelas-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Qanelas;src:url(fonts/Qanelas-ExtraBold.woff2) format("woff2");font-weight:800;font-display:swap}
+:root{
+  --azul:#120054;--verde:#7BC300;--amarillo:#FFBA00;--turquesa:#00C5C2;--rojo:#E01449;
+  --fondo:#fff;--alterno:#F2F2F2;--texto:#4D4D4D;--linea:#9EA2B2;--lila:#C9C3E6;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Qanelas,system-ui,sans-serif;font-size:15px;line-height:22px;color:var(--texto);background:var(--fondo);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.etiqueta{font-size:10px;font-weight:700;letter-spacing:.3em;text-transform:uppercase}
+.mixto{font-weight:300}.mixto b{font-weight:700}
+.barras{display:flex;gap:6px}
+.barras i{display:block;height:6px;width:36px;border-radius:9999px}
+.b-verde{background:var(--verde)}.b-amarillo{background:var(--amarillo)}.b-turquesa{background:var(--turquesa)}.b-lila{background:var(--lila)}
+
+/* Encabezado */
+header{background:var(--azul);color:#fff}
+nav{display:flex;align-items:center;justify-content:space-between;padding:20px 0}
+nav img{height:44px;width:auto;display:block}
+nav ul{list-style:none;display:flex;gap:28px}
+nav a{text-decoration:none;color:var(--lila)}
+nav a:hover{color:#fff}
+.hero{display:grid;grid-template-columns:1fr 300px;gap:48px;align-items:end;padding:64px 0 72px}
+.hero .etiqueta{color:var(--lila);margin-bottom:20px}
+.hero h1{font-size:64px;line-height:64px;font-weight:800;letter-spacing:-.01em;margin-bottom:20px}
+.hero .mixto{font-size:24px;line-height:30px;margin-bottom:20px}
+.hero p.lead{color:var(--lila);max-width:540px;margin-bottom:32px}
+.eslogan{font-size:12px;letter-spacing:.35em;text-transform:uppercase;font-weight:300;margin-top:28px}
+.eslogan b{font-weight:800}
+.foto{width:100%;aspect-ratio:1;object-fit:cover;display:block;border-bottom:8px solid var(--verde)}
+
+/* Secciones */
+section{padding:72px 0}
+section.alterno{background:var(--alterno)}
+.cab{margin-bottom:40px}
+.cab .etiqueta{color:var(--azul);margin-bottom:12px;display:flex;align-items:center;gap:12px}
+.cab .etiqueta::before{content:"";width:28px;height:6px;border-radius:9999px;background:var(--c,var(--verde))}
+.cab h2{font-size:24px;line-height:30px;color:var(--azul)}
+.cab h2.mixto{font-size:32px;line-height:38px}
+
+.grid{display:grid;gap:2px;background:var(--alterno)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+.bloque{background:#fff;padding:28px;border-top:6px solid var(--c,var(--verde))}
+section.alterno .grid{background:transparent;gap:16px}
+.bloque h3{font-size:18px;line-height:24px;font-weight:600;color:var(--azul);margin-bottom:10px}
+.bloque .etiqueta{color:var(--linea);margin-bottom:10px;display:block}
+.bloque ul{list-style:none;margin-top:12px}
+.bloque li{padding:8px 0;border-top:1px solid var(--alterno)}
+.bloque a{color:var(--azul);font-weight:600}
+
+/* Trayectoria */
+.linea-tiempo{list-style:none;border-left:2px solid var(--lila)}
+.linea-tiempo li{position:relative;padding:0 0 36px 32px}
+.linea-tiempo li::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;background:var(--c,var(--verde))}
+.linea-tiempo .etiqueta{color:var(--linea)}
+.linea-tiempo h3{font-size:18px;line-height:24px;font-weight:600;color:var(--azul);margin:6px 0 6px}
+.linea-tiempo p{max-width:680px}
+
+.dos{display:grid;grid-template-columns:3fr 2fr;gap:64px}
+.formacion li{list-style:none;padding:16px 0;border-top:1px solid var(--lila)}
+.formacion h3{font-size:15px;font-weight:700;color:var(--azul)}
+
+/* Contacto */
+.contacto{background:var(--azul);color:#fff}
+.contacto .cab .etiqueta{color:var(--lila)}
+.contacto .cab h2{color:#fff}
+.enlaces{display:flex;flex-wrap:wrap;gap:16px}
+.boton{display:inline-block;padding:16px 24px;text-decoration:none;font-weight:700;color:var(--azul);background:var(--amarillo)}
+.boton.sec{background:transparent;color:#fff;border:2px solid var(--lila)}
+.boton:hover{filter:brightness(1.06)}
+footer{background:var(--azul);color:var(--lila);border-top:1px solid rgba(201,195,230,.25);padding:24px 0;font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+@media (max-width:860px){
+  .hero{grid-template-columns:1fr;gap:32px;padding:40px 0 56px}
+  .hero .foto{max-width:220px;order:-1}
+  .hero h1{font-size:44px;line-height:46px}
+  .g3,.g2,.dos{grid-template-columns:1fr}
+  .dos{gap:40px}
+  nav ul{display:none}
+  section{padding:56px 0}
+  .wrap{padding:0 16px}
+}
+</style>
 </head>
 <body>
-<!-- Begin Wrapper -->
-<div id="wrapper">
-  <div class="wrapper-top"></div>
-  <div class="wrapper-mid">
-    <!-- Begin Paper -->
-    <div id="paper">
-      <div class="paper-top"></div>
-      <div id="paper-mid">
-        <div class="entry">
-          <!-- Begin Image -->
-          <img class="portrait" src="images/jaison.jpg" alt="Jaison Mora" />
-          <!-- End Image -->
-          <!-- Begin Personal Information -->
-          <div class="self">
-            <h1 class="name">Jaison Mora <br />
-              <span>CEO de Kayros S.A.S.</span></h1>
-            <ul>
-              <li class="ad">Calle 41 No 16A BIS 155 Local 1, Montería,Córdoba</li>
-              <li class="mail">gerencia@kayros.in</li>
-              <li class="tel">+57(4)3133400761 </li>
-              <li class="web"><a href="http://www.kayros.in" target="_blank">www.kayros.in</a></li>
-            </ul>
-          </div>
-          <!-- End Personal Information -->
-          <!-- Begin Social -->
-          <div class="social">
-            <ul>
-              <li><a class='north' href="javascript:window.print()" title="Print"><img src="images/icn-print.jpg" alt="" /></a></li>
-              <li><a class='north' id="contact" href="contact/index.html" title="Contact Me"><img src="images/icn-contact.jpg" alt="" /></a></li>
-              <li><a class='north' href="https://twitter.com/jelectronic1" title="Follow me on Twitter"><img src="images/icn-twitter.jpg" alt="" /></a></li>
-              <li><a class='north' href="http://www.facebook.com/jaison.mora" title="My Facebook Profile"><img src="images/icn-facebook.jpg" alt="" /></a></li>
-            </ul>
-          </div>
-          <!-- End Social -->
-        </div>
-        <!-- Begin 1st Row -->
-        <div class="entry">
-          <h2>OBJETIVO</h2>
-          <p>Crear e implementar sistemas en la web que solucionen los problemas más comunes de las pymes, que necesitan ayuda para su crecimiento en cada una de las áreas de negocio.</p>
-        </div>
-        <!-- End 1st Row -->
-        <!-- Begin 2nd Row -->
-        <div class="entry">
-          <h2>EDUCACION</h2>
-          <div class="content">
-            <h3>Abril 2015 - Fecha</h3>
-            <p>Make it real, Bogotá <br />
-              <em>Full stack rails developer</em></p>
-          </div>
-            <div class="content">
-            <h3>Marzo 2014 - Abril 2014</h3>
-            <p>Net Security Solutions, Bogotá <br />
-              <em>Asterisk Training Special Edition</em></p>
-          </div>
-          <div class="content">
-            <h3>Enero 2004 - Marzo 2009</h3>
-            <p>Universidad Del Norte &amp; Ingeniería, Barranquilla <br />
-              <em>Ingeniero Electrónico</em></p>
-          </div>
-        </div>
-        <!-- End 2nd Row -->
-        <!-- Begin 3rd Row -->
-        <div class="entry">
-          <h2>EXPERIENCIA</h2>
-          <div class="content">
-            <h3>Dic 2011 - Fecha</h3>
-            <p>Organización Kayros S.A.S. <br />
-              <em>Fundador e Ingeniero de proyectos</em></p>
-            <ul class="info">
-              <li>Alquiler de maquinaria pesada y contratación de Obras civiles</li>
-              <li>Desarrollo de herramientas para call centers, pueden observarlo                                          <a href="http://www.kayros.in" target="_blank">Aquí</a>.</li>
-            </ul>
-          </div>
-          <div class="content">
-            <h3>Oct 2009 - Oct 2011 </h3>
-            <p>Servicios Insepet Tics Consultores<br />
-              <em>Ingeniero de Soporte técnico </em></p>
-            <ul class="info">
-    
-              <li>Instalación y soporte de sistemas varios</li>
-            </ul>
-          </div>
-            
-            <div class="content">
-            <h3>May 2008 - May 2009</h3>
-            <p>Investigador <br />
-              <em>Grupo de Telecomunicaciones y señales Universidad del Norte</em></p>
-            <ul class="info">
-              <li>Desarrollo de algoritmo Segmentación de imágenes de frutos de café usando la matriz de coocurrencia usando matlab y C#</li>
-              <li>Publicación de este <a href="https://es.scribd.com/doc/269093437/Deteccion-de-Bordes-Utilizando-La-Matriz-de-Coocurrencia-Pagina-1?secret_password=TKt8nQCn5ulVQNDJ7Xqu" target="_blank">artículo.</a></li>
-            </ul>
-          </div>
-        </div>
-        <!-- End 3rd Row -->
-        <!-- Begin 4th Row -->
-        <div class="entry">
-          <h2>SKILLS</h2>
-          <div class="content">
-            <h3>Conocimientos de Software</h3>
-            <ul class="skills">
-              <li>Elastix</li>
-              <li>Matlab</li>
-              <li>Ubuntu-Centos</li>
-            </ul>
-          </div>
-          <div class="content">
-            <h3>Lenguajes</h3>
-            <ul class="skills">
-              <li>CSS/XHTML</li>
-              <li>Ruby on Rails</li>
-              <li>C++</li>
-                                                                               
-            </ul>
-          </div>
-        </div>
-        <!-- End 4th Row -->
-         <!-- Begin 5th Row -->
-        <div class="entry">
-        <h2>Empresa</h2>
-        	<ul class="works">
-        		<li><a href="images/kayrosofi.JPG" rel="gallery" title="Mi Oficina principal"><img src="images/kayrosoficara.JPG" alt="" /></a></li>
-        		<li><a href="images/kayroslogo.jpg" rel="gallery" title="Our logo"><img src="images/kayroslogocara.jpg" alt="" /></a></li>
-        		<li><a href="images/kayrosin.jpg" rel="gallery" title="My dreamed website"><img src="images/kayrosincara.jpg" alt="" /></a></li>
-                </ul>
-        <!-- Begin 5th Row -->
+
+<header>
+  <div class="wrap">
+    <nav>
+      <img src="img/kayros-logo-blanco.png" alt="Kayros">
+      <ul class="etiqueta">
+        <li><a href="#hoy">Hoy</a></li>
+        <li><a href="#proyectos">Proyectos</a></li>
+        <li><a href="#trayectoria">Trayectoria</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+    <div class="hero">
+      <div>
+        <div class="etiqueta">Montería, Córdoba. Colombia.</div>
+        <h1>Jaison Mora</h1>
+        <p class="mixto">Fundador y gerente de <b>Kayros</b>. Ingeniero <b>electrónico</b>.</p>
+        <p class="lead">Desde 2011 construimos empresa en la Costa Caribe. Hoy dirijo proyectos inmobiliarios, obra civil y tecnología con un mismo método: medir, ajustar y volver a medir.</p>
+        <div class="barras"><i class="b-verde"></i><i class="b-amarillo"></i><i class="b-turquesa"></i><i class="b-lila"></i></div>
+        <p class="eslogan">En el tiempo <b>oportuno</b></p>
       </div>
-      <div class="clear"></div>
+      <img class="foto" src="img/jaison.jpg" alt="Jaison Mora">
     </div>
-    <!-- End Paper -->
   </div>
-  <div class="wrapper-bottom"></div>
-</div>
-<div id="message"><a href="#top" id="top-link">Go to Top</a></div>
-<!-- End Wrapper -->
+</header>
+
+<section id="hoy">
+  <div class="wrap">
+    <div class="cab">
+      <div class="etiqueta">Lo que hago hoy</div>
+      <h2 class="mixto">Tres frentes, <b>un solo sistema</b>.</h2>
+    </div>
+    <div class="grid g3">
+      <div class="bloque" style="--c:var(--verde)">
+        <span class="etiqueta">Kayros Inmobiliaria</span>
+        <h3>Venta de proyectos y gestión de inmuebles.</h3>
+        <p>Proyectos de vivienda y lotes en Córdoba y el golfo de Morrosquillo. Venta, arriendos y minibodegas, con pago en línea para lotes sobre planos.</p>
+      </div>
+      <div class="bloque" style="--c:var(--amarillo)">
+        <span class="etiqueta">Kayros Constructora</span>
+        <h3>Obra civil y proyectos de vivienda.</h3>
+        <p>Diseñamos, presupuestamos y ejecutamos proyectos constructivos, desde la estructura de costos hasta la entrega de cada vivienda.</p>
+      </div>
+      <div class="bloque" style="--c:var(--turquesa)">
+        <span class="etiqueta">Kayros Tecnología</span>
+        <h3>Automatización e inteligencia artificial.</h3>
+        <p>Herramientas propias para el grupo: finanzas conectadas a la contabilidad, conciliación bancaria, checklists de obra y un sistema personal de dirección.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="proyectos" class="alterno">
+  <div class="wrap">
+    <div class="cab" style="--c:var(--amarillo)">
+      <div class="etiqueta" style="--c:var(--amarillo)">Proyectos</div>
+      <h2 class="mixto">En lo que <b>estamos trabajando</b>.</h2>
+    </div>
+    <div class="grid g2">
+      <div class="bloque" style="--c:var(--verde)">
+        <span class="etiqueta">Web 2026</span>
+        <h3>inmobiliaria.kayros.in</h3>
+        <p>Rediseño del sitio para que sea el portal inmobiliario más relevante de la Costa Caribe en venta de proyectos. Incluye portal para asesores y para constructores aliados.</p>
+        <ul>
+          <li><a href="https://inmobiliaria.kayros.in" target="_blank" rel="noopener">Visitar el sitio</a></li>
+        </ul>
+      </div>
+      <div class="bloque" style="--c:var(--amarillo)">
+        <span class="etiqueta">Proyectos en venta</span>
+        <h3>Vivienda y lotes.</h3>
+        <ul>
+          <li><b>Villas de Playa Blanca</b>. Lotes sobre planos en San Antero.</li>
+          <li><b>Picacho Hills</b>.</li>
+          <li><b>Bosques de la Sabana</b>.</li>
+        </ul>
+      </div>
+      <div class="bloque" style="--c:var(--turquesa)">
+        <span class="etiqueta">Tecnología</span>
+        <h3>Sistema J.</h3>
+        <p>Aplicación móvil que conecta mi Notion con Claude. Foco del día, entregables de la semana, ideas y hábitos en un solo lugar.</p>
+      </div>
+      <div class="bloque" style="--c:var(--lila)">
+        <span class="etiqueta">Dirección</span>
+        <h3>Sistema realimentado de 7 etapas.</h3>
+        <p>Aplicamos teoría de control a la operación de Kayros: cada área escribe sus procesos y sus indicadores, y el ciclo de metas 2026–2027 se mide contra ellos.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="trayectoria">
+  <div class="wrap dos">
+    <div>
+      <div class="cab">
+        <div class="etiqueta">Trayectoria</div>
+        <h2>Experiencia.</h2>
+      </div>
+      <ul class="linea-tiempo">
+        <li style="--c:var(--verde)">
+          <span class="etiqueta">2011 — hoy</span>
+          <h3>Fundador y gerente. Kayros S.A.S.</h3>
+          <p>Fundé Kayros en Montería. Empezamos con alquiler de maquinaria pesada, obra civil y soluciones de call center. Hoy somos inmobiliaria, constructora y tecnología.</p>
+        </li>
+        <li style="--c:var(--amarillo)">
+          <span class="etiqueta">2009 — 2011</span>
+          <h3>Ingeniero de soporte. Insepet.</h3>
+          <p>Soporte técnico en sistemas electrónicos para estaciones de servicio.</p>
+        </li>
+        <li style="--c:var(--turquesa)">
+          <span class="etiqueta">2008 — 2009</span>
+          <h3>Investigador. Universidad del Norte.</h3>
+          <p>Segmentación de imágenes del fruto del café con Matlab y C#. El trabajo terminó en un artículo publicado.</p>
+        </li>
+      </ul>
+    </div>
+    <div>
+      <div class="cab" style="--c:var(--turquesa)">
+        <div class="etiqueta" style="--c:var(--turquesa)">Formación</div>
+        <h2>Estudios.</h2>
+      </div>
+      <ul class="formacion">
+        <li><span class="etiqueta">2004 — 2009</span><h3>Ingeniero Electrónico</h3>Universidad del Norte, Barranquilla.</li>
+        <li><span class="etiqueta">2015</span><h3>Desarrollo web full stack</h3>Make it Real, Bogotá. Ruby on Rails.</li>
+        <li><span class="etiqueta">2014</span><h3>Telefonía IP con Asterisk</h3>Net Security Solutions.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="contacto" class="contacto">
+  <div class="wrap">
+    <div class="cab" style="--c:var(--amarillo)">
+      <div class="etiqueta" style="--c:var(--amarillo)">Contacto</div>
+      <h2 class="mixto">Hablemos de <b>tu proyecto</b>.</h2>
+    </div>
+    <div class="enlaces">
+      <a class="boton" href="mailto:gerencia@kayros.in">gerencia@kayros.in</a>
+      <a class="boton sec" href="https://kayros.in" target="_blank" rel="noopener">kayros.in</a>
+      <a class="boton sec" href="https://github.com/jelectronic" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>Jaison Mora. Kayros S.A.S. Montería, Córdoba.</span>
+    <span>Actualizado en diciembre de 2026.</span>
+  </div>
+</footer>
+
 </body>
 </html>
